@@ -1,76 +1,69 @@
 /* styles/globals.css */
-:root{
-  --pink: #ff6fa3;
-  --blue: #4da6ff;
-  --bg: #f7f9ff;
+
+.calculator-container {
+  width: 260px;
+  margin: 40px auto;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  background-color: #000; /* black background */
 }
 
-*{box-sizing:border-box}
-html,body,#__next{height:100%}
-body{
-  margin:0;
-  background:var(--bg);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-family:sans-serif;
+.calculator-display {
+  background-color: #111;
+  padding: 20px;
+  text-align: right;
+  color: #fff;
+  font-family: 'Courier New', monospace;
 }
 
-.page-wrap{
-  width:100%;
-  max-width:420px;
-  padding:24px;
+.calculator-display .input {
+  font-size: 1.2rem;
+  color: #ff9f1c; /* orange input */
+  min-height: 1.5rem;
 }
 
-.title{
-  text-align:center;
-  margin-bottom:16px;
-  color:#555;
+.calculator-display .result {
+  font-size: 2rem;
+  color: #ff9f1c; /* orange result */
+  min-height: 2rem;
 }
 
-.calc{
-  background:white;
-  padding:20px;
-  border-radius:16px;
-  box-shadow:0 8px 30px rgba(0,0,0,0.1);
+.calculator-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  padding: 10px;
 }
 
-.screen{
-  background:#f1f1f1;
-  padding:18px;
-  border-radius:10px;
-  font-size:28px;
-  text-align:right;
-  margin-bottom:12px;
+.btn {
+  padding: 20px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #fff;
 }
 
-.grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
+.btn-default {
+  background-color: #333;
 }
 
-.btn{
-  padding:16px;
-  border:none;
-  border-radius:10px;
-  font-size:18px;
-  color:white;
-  cursor:pointer;
+.btn-clear {
+  background-color: #ff4d00;
 }
 
-.pink{
-  background:linear-gradient(180deg,var(--pink), #ff4f85);
+.btn-equal {
+  background-color: #ff9f1c;
+  color: #000;
 }
 
-.blue{
-  background:linear-gradient(180deg,var(--blue), #2389ff);
+.btn:hover {
+  opacity: 0.8;
 }
 
-.equals{
-  grid-row:span 2;
-}
-
-.wide{
-  grid-column:span 2;
+.btn-placeholder {
+  background: none;
+  border: none;
 }

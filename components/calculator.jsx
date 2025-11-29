@@ -1,73 +1,53 @@
-// components/Calculator.jsx
+// components/calculator.jsx
 import { useState } from 'react'
+import '../styles/globals.css' // import the new CSS file
 
 export default function Calculator() {
-  const [display, setDisplay] = useState('')
+  const [input, setInput] = useState('')
+  const [result, setResult] = useState('0')
 
-  function append(char) {
-    if (display === '0' && char === '0') return
-    if (isOperator(lastChar(display)) && isOperator(char)) {
-      setDisplay(display.slice(0, -1) + char)
-      return
-    }
-    setDisplay((d) => (d === '0' && char !== '.' ? char : d + char))
-  }
-
-  function lastChar(str) {
-    return str ? str[str.length - 1] : ''
-  }
-
-  function isOperator(c) {
-    return ['+', '-', '*', '/'].includes(c)
-  }
-
-  function clearAll() {
-    setDisplay('')
-  }
-
-  function del() {
-    setDisplay((d) => d.slice(0, -1))
-  }
-
-  function evaluateExpression() {
-    try {
-      if (/[a-zA-Z]/.test(display)) return
-      // eslint-disable-next-line no-eval
-      const result = eval(display)
-      setDisplay(String(result))
-    } catch {
-      setDisplay('Error')
+  const handleClick = (value) => {
+    if (value === '=') {
+      try {
+        // Evaluate expression safely
+        setResult(eval(input).toString())
+      } catch {
+        setResult('Error')
+      }
+    } else if (value === 'C') {
+      setInput('')
+      setResult('0')
+    } else {
+      setInput(input + value)
     }
   }
 
   const buttons = [
-    '7','8','9','/',
-    '4','5','6','*',
-    '1','2','3','-',
-    '0','.','=','+'
+    'C','/','*','-',
+    '7','8','9','+',
+    '4','5','6','',
+    '1','2','3','=',
+    '0','.','',''
   ]
 
   return (
-    <div className="calc">
-      <div className="screen">{display || '0'}</div>
-
-      <div className="grid">
-        <button className="btn wide pink" onClick={clearAll}>AC</button>
-        <button className="btn pink" onClick={del}>DEL</button>
-
-        {buttons.map((b) =>
-          b === '=' ? (
-            <button key={b} className="btn blue equals" onClick={evaluateExpression}>
-              {b}
+    <div className="calculator-container">
+      <div className="calculator-display">
+        <div className="input">{input || '0'}</div>
+        <div className="result">{result}</div>
+      </div>
+      <div className="calculator-buttons">
+        {buttons.map((btn, idx) =>
+          btn ? (
+            <button
+              key={idx}
+              className={`btn ${btn === '=' ? 'btn-equal' : btn === 'C' ? 'btn-clear' : 'btn-default'}`}
+              onClick={() => handleClick(btn)}
+            >
+              {btn}
             </button>
           ) : (
-            <button
-              key={b}
-              className={`btn ${isOperator(b) ? 'blue' : 'pink'}`}
-              onClick={() => append(b)}
-            >
-              {b}
-            </button>
+            <div key={idx} className="btn-placeholder"></div>
           )
         )}
       </div>
