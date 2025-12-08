@@ -1,69 +1,111 @@
 /* styles/globals.css */
 
-.calculator-container {
-  width: 260px;
-  margin: 40px auto;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-  background-color: #000; /* black background */
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
-.calculator-display {
+body {
   background-color: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Calculator wrapper */
+#calculator-wrapper {
+  background-color: #000;
   padding: 20px;
-  text-align: right;
+  border-radius: 20px;
+  width: 300px;
+  box-shadow: 0 0 20px rgba(255, 165, 0, 0.5);
+}
+
+/* Display */
+#calculator-display {
+  background-color: #222;
+  color: #ffa500;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.5rem;
+}
+
+#input-display {
   color: #fff;
-  font-family: 'Courier New', monospace;
 }
 
-.calculator-display .input {
-  font-size: 1.2rem;
-  color: #ff9f1c; /* orange input */
-  min-height: 1.5rem;
+#result-display {
+  color: #ffa500;
+  font-weight: bold;
 }
 
-.calculator-display .result {
-  font-size: 2rem;
-  color: #ff9f1c; /* orange result */
-  min-height: 2rem;
-}
-
-.calculator-buttons {
+/* Buttons grid */
+#calculator-buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-  padding: 10px;
+  gap: 10px;
 }
 
 .btn {
-  padding: 20px;
-  font-size: 1.2rem;
+  padding: 18px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
+  font-size: 1.2rem;
   cursor: pointer;
   transition: 0.2s;
+  background-color: #333;
   color: #fff;
+}
+
+.btn:hover {
+  background-color: #444;
+}
+
+.btn-equal {
+  background-color: #ffa500;
+  color: #000;
+  font-weight: bold;
+}
+
+.btn-equal:hover {
+  background-color: #ffb733;
+}
+
+.btn-clear {
+  background-color: #ff4500;
+  color: #fff;
+  font-weight: bold;
+}
+
+.btn-clear:hover {
+  background-color: #ff6347;
 }
 
 .btn-default {
   background-color: #333;
-}
-
-.btn-clear {
-  background-color: #ff4d00;
-}
-
-.btn-equal {
-  background-color: #ff9f1c;
-  color: #000;
-}
-
-.btn:hover {
-  opacity: 0.8;
+  color: #fff;
 }
 
 .btn-placeholder {
   background: none;
-  border: none;
+  pointer-events: none;
 }
+
+
+/* ## File Structure:
+```
+your-project/
+├── pages/
+│   ├── _app.js
+│   └── index.js
+├── components/
+│   └── calculator.jsx
+└── styles/
+    └── globals.css */
